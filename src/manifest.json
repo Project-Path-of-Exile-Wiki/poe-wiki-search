@@ -1,34 +1,43 @@
 {
-    "manifest_version": 2,
-    "name": "PoE Wiki Search",
-    "version": "1.0.6",
-    "description": "Stupid-simple wiki search for PoE!",
-    "icons": {
-        "96": "icons/icon_96.png",
-        "152": "icons/icon_152.png"
-    },
-    "permissions": [
-        "webRequest",
-        "webRequestBlocking",
-        "https://pathofexile.fandom.com/",
-        "https://google.com/",
-        "https://www.google.com/",
-        "https://duckduckgo.com/",
-        "https://www.duckduckgo.com/"
-    ],
-    "background": {
-        "page": "background/background.html"
-      },
-    "browser_action": {
-        "default_icon": "icons/favicon.png",
-        "default_title": "PoE Wiki Search",
-        "default_popup": "ui/ui.html"
-    },
-    "commands": {
-        "_execute_browser_action": {
-            "suggested_key": {
-                "default": "Alt+W"
-            }
-        }
+  "manifest_version": 3,
+  "name": "PoE Wiki Search",
+  "version": "1.0.7",
+  "description": "Stupid-simple wiki search for PoE!",
+  
+  "icons": {
+    "96": "icons/icon_96.png",
+    "152": "icons/icon_152.png"
+  },
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "*://*.duckduckgo.com/*",
+    "*://duckduckgo.com/*",
+    "*://*.google.com/*",
+    "*://pathofexile.fandom.com/*"
+  ],
+
+  "action": {
+    "default_icon": "icons/favicon.png",
+    "default_title": "PoE Wiki Search",
+    "default_popup": "ui/ui.html"
+  },
+
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+W"
+      }
     }
+  }
 }
